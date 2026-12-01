@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Deny every browser/app read and write. This is intentional and unchanged.
+    // Admin data remains unavailable to browser clients.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

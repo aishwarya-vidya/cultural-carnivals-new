@@ -1,0 +1,38 @@
+/* Culture Carnivals 3D preloader. Hides the old #sp splash so it can stay in place until you delete it. */
+#sp{display:none!important}
+html.ccl-lock,html.ccl-lock body{overflow:hidden}
+.ccl{position:fixed;inset:0;z-index:99;transition:opacity .6s ease,transform .6s ease}
+.ccl.out{opacity:0;transform:scale(1.05);pointer-events:none}
+.ccl-stage{position:absolute;inset:0;overflow:hidden;perspective:1100px;display:grid;place-items:center;
+background:radial-gradient(ellipse at 50% 42%,#a3186f 0%,#680B46 42%,#2b0420 86%);
+padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.ccl-stage.gone{visibility:hidden}
+.ccl-bokeh i{position:absolute;bottom:-6vh;border-radius:50%;filter:blur(2px);opacity:0;animation:ccl-bk linear infinite}
+@keyframes ccl-bk{from{transform:translateY(8vh) scale(.8);opacity:0}20%{opacity:.5}to{transform:translateY(-110vh) scale(1.2);opacity:0}}
+.ccl-bunting{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0);height:96px;pointer-events:none}
+.ccl-bunting svg{position:absolute;inset:0;width:100%;height:100%}
+.ccl-flag{position:absolute;width:0;height:0;margin-left:-15px;border-left:15px solid transparent;border-right:15px solid transparent;
+border-top:34px solid var(--c);transform-origin:50% 0;filter:grayscale(1) brightness(.5);opacity:.5;transition:filter .45s,opacity .45s}
+.ccl-flag.on{filter:none;opacity:1;animation:ccl-sw 3.2s ease-in-out infinite}
+.ccl-flag.on:nth-child(odd){animation-direction:reverse}
+@keyframes ccl-sw{50%{transform:rotate(7deg)}}
+.ccl-scene{position:relative;width:min(66vw,340px,44vh);aspect-ratio:1;transform-style:preserve-3d;margin-top:-6vh}
+.ccl-coin,.ccl-rig{position:absolute;inset:0;transform-style:preserve-3d}
+.ccl-halo{position:absolute;inset:-38%;border-radius:50%;transform:translateZ(-60px);
+background:radial-gradient(circle,rgba(255,201,40,.55),rgba(233,30,120,.2) 45%,transparent 68%)}
+.ccl-floor{position:absolute;left:5%;bottom:-24%;width:90%;height:14%;border-radius:50%;transform:translateZ(-30px);
+background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
+.ccl-edge{position:absolute;inset:0;border-radius:50%;
+background:conic-gradient(from 20deg,#a86a0a,#ffe28a,#c88a14,#fff2b8,#a86a0a,#ffd25c,#b9790c,#ffe28a,#a86a0a)}
+.ccl-face{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;overflow:hidden}
+.ccl-face img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
+.ccl-face::after{content:"";position:absolute;inset:0;border-radius:50%;mix-blend-mode:soft-light;
+background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%) 0 0/250% 100%;animation:ccl-shine 2.6s ease-in-out infinite}
+@keyframes ccl-shine{from{background-position:130% 0}to{background-position:-30% 0}}
+.ccl-chip{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;
+font-size:26px;line-height:1;background:var(--c);
+box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.4),0 8px 18px rgba(0,0,0,.35)}
+.ccl-hud{position:absolute;left:0;right:0;bottom:calc(8vh + env(safe-area-inset-bottom,0px));text-align:center;color:#fff}
+.ccl-msg{min-height:1.6em;font:italic 600 clamp(1.2rem,4.2vw,1.6rem) "Playfair Display",Georgia,serif;color:#FFC928;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.ccl-confetti{position:absolute;left:50%;top:50%;width:10px;height:16px;border-radius:2px;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.ccl-bokeh i,.ccl-flag.on,.ccl-face::after{animation:none!important}}

@@ -1,0 +1,18 @@
+/* Admin sign-in screen. Reuses the site's variables, form, label, input and .btn styles. */
+.adm{max-width:440px}
+.adm-head{text-align:center;margin-bottom:18px}
+.adm-head .lg{--s:78px;margin:0 auto 12px;box-shadow:0 10px 26px rgba(104,11,70,.22)}
+.adm-head h1{margin:0 0 4px;font-size:clamp(1.8rem,5vw,2.3rem)}
+.adm-sub{margin:0;color:#6b4a5e;font-size:.92rem}
+.adm form{gap:14px}
+.adm .btn{width:100%;margin:0;text-align:center}
+.adm .btn[disabled]{opacity:.6;cursor:progress;transform:none;box-shadow:none}
+.adm-pw{position:relative}
+.adm-pw input{padding-right:72px}
+.adm-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mg);font:600 .8rem Poppins,sans-serif;cursor:pointer;padding:8px 10px;border-radius:8px}
+.adm-eye:hover,.adm-eye:focus-visible{background:rgba(104,11,70,.08)}
+.adm .msg.show{display:block}
+.adm .msg.err{background:#fde2e2;color:#8a1c1c}
+.adm .msg.ok{background:#e3f6ea;color:#1b6b3a}
+.adm-note{margin:14px 0 0;text-align:center;color:#6b4a5e;font-size:.78rem}
+.adm-wait{text-align:center;padding:40px 0;color:var(--mg);font-weight:600}
