@@ -8,6 +8,15 @@ import foodFestivalsImage from './assets/UK_Food_Festival.png'
 import communityGatheringsImage from './assets/gathering.png'
 
 /* ===== CONFIG: edit these ===== */
+var APPS_URL="https://script.google.com/macros/s/AKfycbzbk3ejQEtsucC6YBq2jIc71mXcit7LSlBMK61SdNim5DZJOUmEGafybPoP21BXizPeMA/exec";   // put at the top with the other settings
+
+fetch(APPS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify({kind:k,fields:d})})
+ .then(function(r){return r.json()})
+ .then(function(res){m.style.display="block";
+   m.textContent=res.ok?"Thank you! A confirmation email is on its way.":(res.message||"Something went wrong.");
+   if(res.ok)f.reset()})
+ .catch(function(){m.style.display="block";m.textContent="Could not send. Please try again or email us."});
 var EMAIL="culturecarnivals26@gmail.com",WA="447587841280",WA_SHOW="07587 841280",IG="culturecarnivals",GA_ID="",PIXEL_ID="";
 var CATS=[["🛍️","Shopping Fairs",shoppingFairsImage],["🎤","Jamming Sessions",jammingSessionsImage],["💃","Cultural Events",culturalEventsImage],["🍛","Food Festivals",foodFestivalsImage],["👥","Community Gatherings",communityGatheringsImage]];
 var FAIR_DESC="Discover unique brands, shop festive collections, enjoy delicious food, win exciting prizes and experience a fun-filled day with family and friends!";
