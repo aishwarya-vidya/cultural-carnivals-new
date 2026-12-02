@@ -1,31 +1,23 @@
-import { initializeApp, getApps, getApp } from 'firebase/app'
-import { getFunctions, httpsCallable } from 'firebase/functions'
-
-const env = import.meta.env
+/* Sends an event registration or stallholder application to the free Google Apps Script,
+   which emails the "thank you" from the Culture Carnivals Gmail and saves it in a Google Sheet.
+   status: "ok" | "invalid" | "limited" (show message) | "unavailable" (old mailto fallback) */
+const SCRIPT_URL = import.meta.env.VITE_EMAIL_SCRIPT_URL
 
 export async function sendConfirmation(kind, fields, event) {
-  alert('DEBUG 1: confirmation code is running')
+  if (!SCRIPT_URL) return { status: 'unavailable' }
+  const ctl = new AbortController()
+  const timer = setTimeout(() => ctl.abort(), 20000)
   try {
-    const cfg = {
-      apiKey: env.VITE_FIREBASE_API_KEY,
-      authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
-      projectId: env.VITE_FIREBASE_PROJECT_ID,
-      appId: env.VITE_FIREBASE_APP_ID,
-    }
-    if (!cfg.apiKey || !cfg.projectId) {
-      alert('DEBUG ERROR: Firebase settings are missing on this build (VITE_FIREBASE_* not set on Render)')
-      return { status: 'unavailable' }
-    }
-    const app = getApps().length ? getApp() : initializeApp(cfg)
-    const fn = httpsCallable(getFunctions(app, env.VITE_FUNCTIONS_REGION || 'europe-west2'), 'submitForm')
-    const r = (await fn({ kind, fields, event: event || null })).data
-    alert('DEBUG 2: function worked. emailSent = ' + r.emailSent)
-    return { status: 'ok', emailSent: r.emailSent !== false }
-  } catch (e) {
-    alert('DEBUG ERROR: ' + (e && e.code) + ' | ' + (e && e.message))
-    const c = e && e.code
-    if (c === 'functions/invalid-argument') return { status: 'invalid', message: e.message }
-    if (c === 'functions/resource-exhausted') return { status: 'limited', message: e.message }
+    // No custom headers on purpose: a plain text/plain POST needs no CORS preflight (Apps Script does not answer one).
+    const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ kind, fields, event: event || null }), signal: ctl.signal })
+    const r = await res.json()
+    if (r.ok) return { status: 'ok', emailSent: r.emailSent !== false }
+    if (r.code === 'invalid') return { status: 'invalid', message: r.message }
+    if (r.code === 'limited' || r.code === 'busy') return { status: 'limited', message: r.message }
     return { status: 'unavailable' }
+  } catch {
+    return { status: 'unavailable' }
+  } finally {
+    clearTimeout(timer)
   }
 }
