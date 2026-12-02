@@ -1,7 +1,7 @@
 /* Sends an event registration or stallholder application to the free Google Apps Script,
    which emails the "thank you" from the Culture Carnivals Gmail and saves it in a Google Sheet.
    status: "ok" | "invalid" | "limited" (show message) | "unavailable" (old mailto fallback) */
-const SCRIPT_URL = import.meta.env.VITE_EMAIL_SCRIPT_URL
+const SCRIPT_URL = import.meta.env.VITE_EMAIL_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbz5P38Q8lvRwkpnE7l2X1eOZoGxK0bjsTgarcsHOYHNM0CDG-u9nTWFmzejVm3IxeHUlw/exec'
 
 export async function sendConfirmation(kind, fields, event) {
   if (!SCRIPT_URL) return { status: 'unavailable' }

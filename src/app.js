@@ -8,15 +8,7 @@ import foodFestivalsImage from './assets/UK_Food_Festival.png'
 import communityGatheringsImage from './assets/gathering.png'
 
 /* ===== CONFIG: edit these ===== */
-var APPS_URL="https://script.google.com/macros/s/AKfycbzbk3ejQEtsucC6YBq2jIc71mXcit7LSlBMK61SdNim5DZJOUmEGafybPoP21BXizPeMA/exec";   // put at the top with the other settings
-
-fetch(APPS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-  body:JSON.stringify({kind:k,fields:d})})
- .then(function(r){return r.json()})
- .then(function(res){m.style.display="block";
-   m.textContent=res.ok?"Thank you! A confirmation email is on its way.":(res.message||"Something went wrong.");
-   if(res.ok)f.reset()})
- .catch(function(){m.style.display="block";m.textContent="Could not send. Please try again or email us."});
+/* The Google Apps Script URL for registrations lives in formEmail.js (or VITE_EMAIL_SCRIPT_URL in .env). */
 var EMAIL="culturecarnivals26@gmail.com",WA="447587841280",WA_SHOW="07587 841280",IG="culturecarnivals",GA_ID="",PIXEL_ID="";
 var CATS=[["🛍️","Shopping Fairs",shoppingFairsImage],["🎤","Jamming Sessions",jammingSessionsImage],["💃","Cultural Events",culturalEventsImage],["🍛","Food Festivals",foodFestivalsImage],["👥","Community Gatherings",communityGatheringsImage]];
 var FAIR_DESC="Discover unique brands, shop festive collections, enjoy delicious food, win exciting prizes and experience a fun-filled day with family and friends!";
@@ -53,6 +45,7 @@ sponsorship:function(){return'<section class="pg"><div class="w" style="max-widt
 gallery:function(){return'<section class="pg"><div class="w"><h1>Gallery</h1><p>Photos, videos and highlights by event.</p><div class="bar" id="gf"></div><div class="gal" id="gg"></div></div></section>'},
 contact:function(){return'<section class="pg"><div class="w" style="max-width:720px"><h1>Contact Us</h1><p>✉️ <a href="mailto:'+EMAIL+'"><b>'+EMAIL+'</b></a><br>💬 <a href="https://wa.me/'+WA+'" target="_blank" rel="noopener"><b>WhatsApp: '+WA_SHOW+'</b></a><br>📸 <a href="'+IGU+'" target="_blank" rel="noopener"><b>Instagram: @'+IG+'</b></a></p><a class="btn y" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Chat on WhatsApp</a>'+form("Contact Message",[fld("Full Name","text",1),fld("Email Address","email",1),fld("Phone Number","tel",0),fld("Subject","text",1),fld("Your Message","ta",1)],"Send Message")+'</div></section>'},
 privacy:function(){return legal("Privacy Policy","We collect only the details you submit (such as name, email, phone and message) to respond to enquiries, process registrations and applications. We do not sell your data. You may request access or deletion by emailing "+EMAIL+".")},
+cookies:function(){return legal("Cookie Policy","Essential storage keeps the site working. Analytics (Google Analytics) and marketing (Meta Pixel) cookies are used only if you accept them in the cookie banner. You can change your choice by clearing site data.")},
 terms:function(){return legal("Terms and Conditions","Event details may change. Stallholder applications and sponsorship enquiries do not guarantee a place or package until confirmed by Culture Carnivals.")}};
 function legal(t,p){return'<section class="pg"><div class="w" style="max-width:720px"><h1>'+t+'</h1><p>'+p+'</p><p><small>Draft text: please have it reviewed by a legal professional before launch.</small></p></div></section>'}
 function catV(s){var c=CATS.filter(function(c){return slug(c[1])==s})[0];if(!c)return V.events();var l=EV.filter(function(e){return e.cat==c[1]});return'<section class="pg"><div class="w"><h1>'+c[0]+' '+c[1]+'</h1><div class="g">'+(l.map(function(e){return card(e,false)}).join("")||'<div class="c">Events in this category are coming soon. <a href="#contact"><b>Get in touch</b></a> to hear first.</div>')+'</div></div></section>'}
@@ -94,7 +87,7 @@ if(res.status=="invalid"||res.status=="limited"){m.style.background="#fde2e2";m.
 var subs=ls("cc_subs")||[];subs.unshift({type:k,d:d,at:new Date().toLocaleString("en-GB")});ls("cc_subs",subs);track("generate_lead");
 if(res&&res.status=="ok"){m.style.background="";m.style.color="";m.textContent=res.emailSent?"Thank you for registering! We've emailed a confirmation to "+d["Email Address"]+". Please check your inbox (and spam folder).":"Thank you! Your details have been received. We could not send the confirmation email, but our team will be in touch soon.";f.reset();return}
 var body=Object.keys(d).map(function(x){return x+": "+d[x]}).join("\n");location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(k)+"&body="+encodeURIComponent(body);
-m.style.display="block";m.textContent="Thank you! Your details are saved and your email app has opened. Please press send to complete your "+k.toLowerCase().split(":")[0]+".";f.reset()});
+m.style.display="block";m.style.background="";m.style.color="";m.textContent="Thank you! Your details are saved and your email app has opened. Please press send to complete your "+k.toLowerCase().split(":")[0]+".";f.reset()});
 /* ===== analytics (consent based) ===== */
 function track(n){try{if(window.gtag)gtag("event",n);if(window.fbq)fbq("track",n=="page_view"?"PageView":"Lead")}catch(x){}}
 function loadTrack(){if(GA_ID){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID)}
