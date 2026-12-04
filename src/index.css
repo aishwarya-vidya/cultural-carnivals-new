@@ -90,6 +90,14 @@ input,select,textarea{width:100%;padding:12px;border:1.5px solid #e6c6d8;border-
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pk);box-shadow:0 0 0 4px rgba(233,30,120,.15);transform:translateY(-1px)}
 .msg{display:none;background:#e5f7e8;color:#145a22;padding:12px;border-radius:12px;animation:rise .5s var(--ease)}
 .chk{list-style:none;padding:0}.chk li{padding:4px 0;font-weight:500}
+.stallholder-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 30px}
+.stallholder-card{text-align:center;padding:18px}
+.stallholder-logo{width:112px;height:112px;object-fit:cover;border-radius:50%;margin:0 auto 12px;border:1px solid #f6dcea}
+.stallholder-card h3{margin:0 0 6px}
+.stallholder-category{display:block;color:var(--mg);font-size:.82rem;font-weight:600;margin-bottom:8px}
+.stallholder-card p{margin:0 0 12px;font-size:.9rem}
+@media(max-width:700px){.stallholder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.stallholder-grid{grid-template-columns:1fr}}
 
 /* ---------- Gallery, chips, lightbox, tables ---------- */
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
